@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 15% 0, #142947 0, transparent 32%), var(--bg); color: var(--text); font: var(--ui-font) system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1400px; margin: auto; padding: 16px; }
+h1 { margin: 0 0 4px; font-size: 22px; }
+p { margin: 0; color: var(--muted); }
+button, .file { border: 1px solid #345073; border-radius: 7px; background: #18304f; color: #e8eef8; padding: var(--control-py) var(--control-px); cursor: pointer; font-weight: 650; }
+button:hover, .file:hover { background: #214267; }
+select, input { background: color-mix(in srgb, var(--panel) 78%, var(--bg)); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: var(--control-py) var(--control-px); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-size: 11px; }

@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  --bg: #08111f; --panel: #101c2e; --line: #24344d; --text: #e8eef8;
+  --muted: #8fa1ba; --up: #20c997; --down: #ff6577; --gold: #f7c948; --blue: #59a7ff;
+  --control-py: 5px; --control-px: 8px; --chart-height: 420px; --ui-font: 14px;
+}
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef3f9; --panel: #fff; --line: #cfd9e7; --text: #172235; --muted: #607086;
+  background: linear-gradient(135deg, #f8fbff, #e8f0f8);
+}
+body[data-size="small"] { --control-py: 3px; --control-px: 6px; --chart-height: 350px; --ui-font: 12px; }
+body[data-size="large"] { --control-py: 8px; --control-px: 11px; --chart-height: 500px; --ui-font: 16px; }
