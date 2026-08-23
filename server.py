@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlparse
 
+from env_config import load_env
 from market_sources import binance, shfe, sina, yahoo
 
 ROOT = Path(__file__).resolve().parent
+load_env(ROOT / ".env")
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -25,7 +28,7 @@ class Handler(SimpleHTTPRequestHandler):
         query = parse_qs(parsed.query)
         get = lambda name, default="": query.get(name, [default])[0]
         source, symbol, interval = get("source"), get("symbol"), get("interval", "5m")
-        api_key = self.headers.get("X-Market-API-Key", "").strip()
+        api_key = self.headers.get("X-Market-API-Key", "").strip() or os.getenv("BINANCE_API_KEY", "").strip()
         try:
             if source == "binance":
                 data = binance(symbol, interval, min(int(get("limit", "500")), 1500), api_key)

@@ -15,6 +15,14 @@
 
 页面顶部支持填写可选 API Key、切换中英文、日间/夜间主题及小/中/大三档控件尺寸。API Key 通过请求头发送给本地服务，目前用于 Binance 的 `X-MBX-APIKEY` 请求头，不会写入 URL；其他行情源继续使用公开接口。
 
+也可以复制 `.env.example` 为本地 `.env`，配置 Binance Key：
+
+```dotenv
+BINANCE_API_KEY=your_key_here
+```
+
+`.env` 已被 Git 忽略。页面未填写 Key 时使用该本地配置；页面填写的 Key 优先。
+
 这是一个不依赖第三方库的 Python 指标脚本。它组合四类信息：
 
 - EMA20 / EMA60：判断中短期趋势；
